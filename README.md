@@ -13,7 +13,7 @@
 [![Windows Setup](docs/images/download-windows.svg)](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Setup.exe)
 [![Linux](docs/images/download-linux.svg)](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.deb)
 
-[Windows without installing](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Portable.exe)
+[Windows without installing](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Portable.exe) · [Linux AppImage](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.AppImage)
 
 [Features](#features) · [Install on Windows](#windows) · [Linux](#linux) · [How to use it](#how-to-use-it) · [Build it yourself](#build-it-yourself) · [Contributing](#contributing)
 
@@ -99,6 +99,16 @@ To use Fyltrix without installing it, [download Fyltrix-Windows-Portable.exe](ht
 
    ```bash
    sudo apt install ./Fyltrix-Linux.deb
+   ```
+
+**Other Linux systems**
+
+1. **[Download Fyltrix-Linux.AppImage](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.AppImage)**
+2. In the folder where you saved it, run:
+
+   ```bash
+   chmod +x Fyltrix-Linux.AppImage
+   ./Fyltrix-Linux.AppImage
    ```
 
 Older versions are on the [Releases page](../../releases).
