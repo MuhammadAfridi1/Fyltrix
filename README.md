@@ -6,11 +6,16 @@
 
 **Convert images, PDFs and Office files on your own computer. Nothing is uploaded.**
 
-[![Windows: installer or portable](docs/images/badge-windows.svg)](#download)
-[![Linux: deb or AppImage](docs/images/badge-linux.svg)](#download)
 [![License: MIT](docs/images/badge-license.svg)](LICENSE)
 
-[Download](#download) · [Features](#features) · [How to use it](#how-to-use-it) · [Build it yourself](#build-it-yourself) · [Contributing](#contributing)
+### Download
+
+[![Windows Setup](docs/images/download-windows.svg)](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Setup.exe)
+[![Linux](docs/images/download-linux.svg)](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.deb)
+
+[Windows without installing](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Portable.exe)
+
+[Features](#features) · [Install on Windows](#windows) · [Linux](#linux) · [How to use it](#how-to-use-it) · [Build it yourself](#build-it-yourself) · [Contributing](#contributing)
 
 <img src="docs/images/home.png" width="820" alt="Fyltrix home screen, with a drop area for files and a tile for each tool">
 
@@ -73,21 +78,30 @@ Crop a photo to an exact size, line up the face with the guides, and print a ful
 
 <img src="docs/images/office.png" width="820" alt="A Word file and an Excel file converted to PDF">
 
-## Download
+## Install
 
-Get the latest version from the [Releases page](../../releases).
+Fyltrix runs on 64-bit Intel and AMD computers.
 
-| System | File | Notes |
-| --- | --- | --- |
-| Windows | `Fyltrix-Setup-0.1.0.exe` | Installs Fyltrix. Best for most people. |
-| Windows | `Fyltrix-Portable-0.1.0.exe` | Runs without installing, but opens more slowly. |
-| Ubuntu, Debian, Mint | `Fyltrix-0.1.0-amd64.deb` | Install with `sudo apt install ./Fyltrix-0.1.0-amd64.deb` |
-| Other Linux | `Fyltrix-0.1.0-x86_64.AppImage` | Run `chmod +x` on the file, then open it. |
+### Windows
 
-All versions are for 64-bit Intel and AMD computers.
+1. **[Download Fyltrix-Windows-Setup.exe](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Setup.exe)**
+2. Open it and follow the steps.
+3. If you see "Windows protected your PC", choose **More info**, then **Run anyway**. Windows says this because the app isn't signed yet.
 
-> [!NOTE]
-> Windows may show "Windows protected your PC" because the app isn't signed yet. Choose **More info**, then **Run anyway**.
+To use Fyltrix without installing it, [download Fyltrix-Windows-Portable.exe](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Portable.exe) and open it. This version takes longer to start.
+
+### Linux
+
+**Ubuntu, Debian and Mint**
+
+1. **[Download Fyltrix-Linux.deb](https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.deb)**
+2. In the folder where you saved it, run:
+
+   ```bash
+   sudo apt install ./Fyltrix-Linux.deb
+   ```
+
+Older versions are on the [Releases page](../../releases).
 
 ### What works where
 

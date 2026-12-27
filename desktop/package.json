@@ -66,10 +66,10 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "Fyltrix-Setup-${version}.${ext}"
+      "artifactName": "Fyltrix-Windows-Setup.${ext}"
     },
     "portable": {
-      "artifactName": "Fyltrix-Portable-${version}.${ext}"
+      "artifactName": "Fyltrix-Windows-Portable.${ext}"
     },
     "linux": {
       "icon": "build/icon.png",
@@ -80,7 +80,7 @@
         "AppImage",
         "deb"
       ],
-      "artifactName": "Fyltrix-${version}-${arch}.${ext}"
+      "artifactName": "Fyltrix-Linux.${ext}"
     },
     "mac": {
       "icon": "build/icon.png",
