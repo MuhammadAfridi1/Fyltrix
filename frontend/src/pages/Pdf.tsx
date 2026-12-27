@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { outputUrl, PHONE, supports, type Job } from '../api'
+import { outputUrl, type Job } from '../api'
 import { isActive, type Batch, type Item } from '../batch'
 import { Action, Alert, Choice, Field, Page, Primary, Secondary, Select, Tile } from '../ui/controls'
 import { DropArea, FileTable, ListActions, MainAction, Overall, useSave } from '../ui/files'
@@ -17,7 +17,6 @@ const TOOLS: Record<string, { title: string; text: string; icon: IconName }> = {
   unlock: { title: 'Remove a password', text: 'When you know the password', icon: 'unlock' },
 }
 
-const OPS: Record<string, string> = { merge: 'pdf.merge', split: 'pdf.split', pages: 'pdf.pages', compress: 'pdf.compress', 'to-images': 'pdf.to_images', 'from-images': 'pdf.from_images', protect: 'pdf.protect', unlock: 'pdf.unlock' }
 
 export function PdfHome({ batch }: { batch: Batch }) {
   const n = batch.items.length
@@ -25,13 +24,13 @@ export function PdfHome({ batch }: { batch: Batch }) {
     <Page title="PDF tools" sub={n ? `${n} ${n === 1 ? 'PDF is' : 'PDFs are'} ready. Choose what to do.` : 'Choose what you want to do'} action={<ListActions batch={batch} />}>
       <Alert>{batch.notice}</Alert>
       <div className="flex flex-wrap gap-4">
-        {Object.entries(TOOLS).filter(([id]) => supports(OPS[id])).map(([id, t]) => <Tile key={id} to={`/pdf/${id}`} icon={t.icon} colour="#c5221f" title={t.title} text={t.text} />)}
+        {Object.entries(TOOLS).map(([id, t]) => <Tile key={id} to={`/pdf/${id}`} icon={t.icon} colour="#c5221f" title={t.title} text={t.text} />)}
       </div>
     </Page>
   )
 }
 
-const PICTURES = PHONE ? 'JPG, PNG, WebP or BMP.' : 'JPG, PNG, WebP, BMP, TIFF or HEIC.'
+const PICTURES = 'JPG, PNG, WebP, BMP, TIFF or HEIC.'
 const Back = () => <Link to="/pdf" className="-mb-3 inline-flex min-h-11 items-center gap-2 self-start font-medium text-brand hover:underline"><Icon name="left" size={20} />All PDF tools</Link>
 
 export function PdfTool({ batch, pictures }: { batch: Batch; pictures: Batch }) {

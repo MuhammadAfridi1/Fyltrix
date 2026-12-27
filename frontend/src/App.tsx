@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { call, PHONE, type Status } from './api'
+import { call, type Status } from './api'
 import { guessKind, useBatch, type Batch } from './batch'
 import Home from './pages/Home'
 import Images from './pages/Images'
@@ -10,10 +10,10 @@ import { PdfHome, PdfTool } from './pages/Pdf'
 import { Alert } from './ui/controls'
 import { Icon, type IconName } from './ui/icons'
 
-const NAV = ([
+const NAV: [string, string, IconName][] = [
   ['/', 'Home', 'home'], ['/images', 'Images', 'image'], ['/passport', 'Passport photos', 'person'],
   ['/pdf', 'PDF tools', 'pdf'], ['/office', 'Office to PDF', 'office'], ['/word', 'PDF to Word', 'swap'],
-] as [string, string, IconName][]).filter(([to]) => !PHONE || (to !== '/office' && to !== '/word'))
+]
 
 const IMAGE_ONLY = 'This tool works with images only.'
 const PDF_ONLY = 'This tool works with PDFs only.'

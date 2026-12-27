@@ -81,14 +81,6 @@
         "deb"
       ],
       "artifactName": "Fyltrix-Linux.${ext}"
-    },
-    "mac": {
-      "icon": "build/icon.png",
-      "category": "public.app-category.productivity",
-      "target": [
-        "dmg"
-      ],
-      "artifactName": "Fyltrix-${version}-${arch}.${ext}"
     }
   }
 }

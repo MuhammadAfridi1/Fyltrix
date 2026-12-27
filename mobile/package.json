@@ -1,1 +1,0 @@
-{"name":"fyltrix-mobile","private":true,"version":"0.1.0","scripts":{"sync":"npm --prefix ../frontend run build:mobile && cap sync android"},"dependencies":{"@capacitor/android":"^9.2.1","@capacitor/core":"^9.2.1","@capacitor/filesystem":"^9.0.0","@capacitor/share":"^9.0.3"},"devDependencies":{"@capacitor/cli":"^9.2.1"}}

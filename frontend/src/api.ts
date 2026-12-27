@@ -44,16 +44,11 @@ export type SaveResult = { path?: string; count?: number; error?: string } | nul
 declare global {
   interface Window { fyltrix?: Desktop }
 }
-/** True in the Android build, where a small engine inside the app does the work. */
-export const PHONE = import.meta.env.MODE === 'mobile'
-const phone = PHONE ? await import('./mobile/engine') : null
-export const desktop: Desktop | undefined = phone?.desktop ?? window.fyltrix
-export const supports = (op: string) => !phone || phone.SUPPORTED.has(op)
+export const desktop: Desktop | undefined = window.fyltrix
 
 const OFFLINE = 'The converter isn’t responding. Close Fyltrix and open it again.'
 
 export async function call<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
-  if (phone) return (await phone.handle(path, init?.json === undefined ? init?.method ?? 'GET' : 'POST', init?.json)) as T
   let r: Response
   try {
     r = await fetch(path, init?.json === undefined ? init : { ...init, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(init.json) })
@@ -67,7 +62,6 @@ export async function call<T>(path: string, init?: RequestInit & { json?: unknow
 
 /** Sends a file from disk without loading it into memory. */
 export function upload(file: File, onProgress: (part: number) => void): { done: Promise<FileInfo>; abort: () => void } {
-  if (phone) return { done: phone.addFile(file), abort: () => {} }
   const x = new XMLHttpRequest()
   const done = new Promise<FileInfo>((resolve, reject) => {
     x.upload.onprogress = (e) => e.total && onProgress(e.loaded / e.total)
@@ -86,9 +80,9 @@ export function upload(file: File, onProgress: (part: number) => void): { done: 
   return { done, abort: () => x.abort() }
 }
 
-export const filePreview = (id: string) => (phone ? phone.filePreview(id) : `/api/files/${id}/preview`)
-export const jobPreview = (id: string) => (phone ? phone.jobPreview(id) : `/api/jobs/${id}/preview`)
-export const outputUrl = (job: string, index: number, inline = false) => phone ? phone.outputUrl(job, index) : `/api/jobs/${job}/outputs/${index}${inline ? '?inline=true' : ''}`
+export const filePreview = (id: string) => `/api/files/${id}/preview`
+export const jobPreview = (id: string) => `/api/jobs/${id}/preview`
+export const outputUrl = (job: string, index: number, inline = false) => `/api/jobs/${job}/outputs/${index}${inline ? '?inline=true' : ''}`
 
 export function sizeText(bytes: number): string {
   if (bytes < 1000) return `${bytes} B`

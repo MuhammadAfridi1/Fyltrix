@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { desktop, filePreview, jobPreview, outputUrl, PHONE, sizeText, type Job, type SaveResult } from '../api'
+import { desktop, filePreview, jobPreview, outputUrl, sizeText, type Job, type SaveResult } from '../api'
 import { accept, isActive, type Batch, type Item } from '../batch'
 import { Action, Primary, Secondary, TextButton } from './controls'
 import { Icon } from './icons'
@@ -9,7 +9,7 @@ export function DropArea({ batch, what }: { batch: Batch; what: string }) {
   return (
     <section aria-label="Add files" className="flex min-h-75 flex-1 flex-col items-center justify-center gap-4 rounded-[28px] bg-white px-8 py-12 text-center">
       <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-soft text-brand"><Icon name="up" size={34} /></span>
-      <p className="text-[22px] font-medium">{PHONE ? 'Add' : 'Drop'} {batch.max === 1 ? 'a file' : 'files'}{PHONE ? '' : ' here'}</p>
+      <p className="text-[22px] font-medium">Drop {batch.max === 1 ? 'a file' : 'files'} here</p>
       <p className="max-w-md text-sub">{what}{batch.max > 1 && ` Up to ${batch.max} at a time.`}</p>
       <div><Primary onClick={() => input.current?.click()}>Choose {batch.max === 1 ? 'a file' : 'files'}</Primary></div>
       <Picker inputRef={input} batch={batch} />
@@ -159,7 +159,7 @@ export function useSave() {
   }
   const message = !result ? null : result.error
     ? <p role="alert" className="text-[15px] text-bad">{result.error}</p>
-    : <p role="status" className="text-[15px]">{result.count === 1 ? 'Saved' : `${result.count} files saved`} to <span className="break-all">{result.path}</span>. <TextButton className="ml-1" onClick={() => desktop!.show(result.path!)}>{PHONE ? 'Share' : 'Show in folder'}</TextButton></p>
+    : <p role="status" className="text-[15px]">{result.count === 1 ? 'Saved' : `${result.count} files saved`} to <span className="break-all">{result.path}</span>. <TextButton className="ml-1" onClick={() => desktop!.show(result.path!)}>Show in folder</TextButton></p>
   return { run, message }
 }
 
@@ -181,7 +181,7 @@ export function MainAction({ batch, tool, settingsFor, onStart, verb, disabled, 
       {active.length ? <Primary disabled>Working on {count(active.length)}</Primary>
         : todo.length || !done.length ? <Primary disabled={!todo.length || adding || disabled} onClick={() => onStart(todo)}>{adding ? 'Adding files' : todo.length ? `${verb} ${count(todo.length)}` : verb}</Primary>
           : <Primary onClick={() => save.run(done)}>Save {count(made)}</Primary>}
-      {!active.length && !todo.length && made > 1 && !PHONE && <Secondary onClick={() => save.run(done, true)}>Save as one ZIP</Secondary>}
+      {!active.length && !todo.length && made > 1 && <Secondary onClick={() => save.run(done, true)}>Save as one ZIP</Secondary>}
       {save.message}
     </Action>
   )

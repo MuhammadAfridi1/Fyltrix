@@ -30,7 +30,7 @@
 .switch:checked { background: radial-gradient(circle at 37px 15px, #fff 11px, transparent 12px) var(--color-brand); }
 @media (forced-colors: active) { .switch { appearance: auto; } }
 
-/* On a phone each file becomes a small block instead of a wide table row. */
+/* In a narrow window each file becomes a small block instead of a wide table row. */
 @media (max-width: 600px) {
   .files { display: block; min-width: 0; }
   .files thead { display: none; }

@@ -177,7 +177,6 @@ Tests that need Office or LibreOffice are skipped when neither is installed.
 | `frontend/` | The screens | React, TypeScript, Tailwind CSS |
 | `desktop/` | The app window and installers | Electron |
 | `scripts/` | Build scripts | |
-| `mobile/` | An unfinished Android version, on hold | Capacitor |
 
 The window starts the engine on your own computer only. The two share a new secret key each time the app opens, and the engine refuses any request without it.
 

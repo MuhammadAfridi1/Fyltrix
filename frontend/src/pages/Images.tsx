@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { PHONE } from '../api'
 import type { Batch, Item } from '../batch'
 import { Alert, Choice, Colour, Field, Page, Select, Switch } from '../ui/controls'
 import { DropArea, FileTable, ListActions, MainAction, Overall } from '../ui/files'
 
 type Tab = 'convert' | 'resize' | 'compress'
-const FORMATS: [string, string][] = [['jpg', 'JPG'], ['png', 'PNG'], ['webp', 'WebP'], ...(PHONE ? [] : [['bmp', 'BMP'], ['tiff', 'TIFF']] as [string, string][])]
+const FORMATS: [string, string][] = [['jpg', 'JPG'], ['png', 'PNG'], ['webp', 'WebP'], ['bmp', 'BMP'], ['tiff', 'TIFF']]
 const PRESETS: [string, string, [number, number, string, number]?][] = [
   ['custom', 'My own size'],
   ['a4', 'A4 page, 300 DPI', [210, 297, 'mm', 300]], ['a5', 'A5 page, 300 DPI', [148, 210, 'mm', 300]],
@@ -50,7 +49,7 @@ export default function Images({ batch }: { batch: Batch }) {
 
   const title = { convert: 'Convert images', resize: 'Resize images', compress: 'Compress images' }[tab]
   return (
-    <Page title={title} sub={PHONE ? 'JPG, PNG, WebP and BMP' : 'JPG, PNG, WebP, BMP, TIFF and HEIC'} action={<ListActions batch={batch} />} aside={
+    <Page title={title} sub="JPG, PNG, WebP, BMP, TIFF and HEIC" action={<ListActions batch={batch} />} aside={
       <>
         <Choice label="What to do" value={tab} onChange={setTab} options={[['convert', 'Convert'], ['resize', 'Resize'], ['compress', 'Compress']]} />
         {tab === 'convert' && <>
@@ -71,7 +70,7 @@ export default function Images({ batch }: { batch: Batch }) {
         </>}
         {tab === 'compress' && <Choice label="Make files" value={level} onChange={setLevel} options={[['high', 'A bit smaller'], ['balanced', 'Smaller'], ['small', 'Smallest']]} />}
         {fills && <Colour label={tab === 'resize' && fit === 'pad' && both ? 'Border colour' : 'Fill transparent areas with'} value={background} onChange={setBackground} />}
-        {PHONE ? <p className="text-[15px] text-sub">Location and camera data are always removed.</p> : <Switch label="Remove location and camera data" checked={strip} onChange={setStrip} />}
+        <Switch label="Remove location and camera data" checked={strip} onChange={setStrip} />
         <MainAction batch={batch} tool={tab} settingsFor={settingsFor} verb={{ convert: 'Convert', resize: 'Resize', compress: 'Compress' }[tab]} disabled={!good}
           onStart={(todo) => batch.start(tab, 'image.convert', todo.map((item) => ({ item, settings: settingsFor(item), options: own(item) })), options)} />
       </>
@@ -88,7 +87,7 @@ export default function Images({ batch }: { batch: Batch }) {
             </select>
           ),
         }} />
-      ) : <DropArea batch={batch} what={PHONE ? 'JPG, PNG, WebP or BMP.' : 'JPG, PNG, WebP, BMP, TIFF or HEIC.'} />}
+      ) : <DropArea batch={batch} what="JPG, PNG, WebP, BMP, TIFF or HEIC." />}
     </Page>
   )
 }

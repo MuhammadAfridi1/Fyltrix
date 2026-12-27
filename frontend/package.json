@@ -6,16 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:mobile": "tsc --noEmit && vite build --mode mobile --outDir ../mobile/www --emptyOutDir",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@cantoo/pdf-lib": "^2.11.1",
-    "@capacitor/core": "^9.2.1",
-    "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/share": "^9.0.3",
     "@fontsource/roboto": "^6.0.1",
-    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"
