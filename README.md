@@ -6,9 +6,9 @@
 
 **Convert images, PDFs and Office files on your own computer. Nothing is uploaded.**
 
-![Windows](https://img.shields.io/badge/Windows-installer%20%7C%20portable-0b57d0)
-![Linux](https://img.shields.io/badge/Linux-deb%20%7C%20AppImage-0b57d0)
-![License](https://img.shields.io/badge/license-MIT-0f766e)
+[![Windows: installer or portable](docs/images/badge-windows.svg)](#download)
+[![Linux: deb or AppImage](docs/images/badge-linux.svg)](#download)
+[![License: MIT](docs/images/badge-license.svg)](LICENSE)
 
 [Download](#download) · [Features](#features) · [How to use it](#how-to-use-it) · [Build it yourself](#build-it-yourself) · [Contributing](#contributing)
 
