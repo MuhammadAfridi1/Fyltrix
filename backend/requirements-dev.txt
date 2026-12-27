@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest
+httpx
+python-docx
+openpyxl
+python-pptx
+pyinstaller

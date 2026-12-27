@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+!desktop/build/
+desktop/release/
+*.log
+mobile/signing/
+mobile/www/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/.gradle/
+local/

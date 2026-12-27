@@ -1,0 +1,94 @@
+{
+  "name": "fyltrix",
+  "productName": "Fyltrix",
+  "private": true,
+  "desktopName": "fyltrix.desktop",
+  "version": "0.1.0",
+  "description": "Convert images, PDFs and Office files on your own computer",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "author": {
+    "name": "Fyltrix"
+  },
+  "homepage": "https://github.com/MuhammadAfridi1/Fyltrix",
+  "build": {
+    "appId": "app.fyltrix.desktop",
+    "productName": "Fyltrix",
+    "copyright": "Fyltrix",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/dist/fyltrix-engine",
+        "to": "engine"
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "ui"
+      }
+    ],
+    "electronLanguages": [
+      "en-US",
+      "en-GB"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Fyltrix-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Fyltrix-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "maintainer": "Fyltrix <noreply@example.com>",
+      "synopsis": "Convert images, PDFs and Office files",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "Fyltrix-${version}-${arch}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "Fyltrix-${version}-${arch}.${ext}"
+    }
+  }
+}
